@@ -15,7 +15,7 @@
   color: var(--slate);
   background-color: var(--mint);
   background-image: linear-gradient(var(--texture-wash), var(--texture-wash)),
-    url("assets/images/paper-texture.jpg");
+    url("assets/images/scrapbook/paper-texture.jpg");
   background-position: center;
   background-size: cover;
   background-blend-mode: normal, multiply;
@@ -100,7 +100,7 @@ h1 {
   min-height: clamp(3.25rem, 14vw, 4.75rem);
   padding: 0.55rem 1.25rem 0.7rem;
   border-radius: 1.25rem;
-  background: url("assets/images/speech-bubble.png") center / 100% 100% no-repeat;
+  background: url("assets/images/scrapbook/speech-bubble.png") center / 100% 100% no-repeat;
   font-size: clamp(1.25rem, 4vw, 1.8rem);
   white-space: nowrap;
   text-decoration: none;
@@ -232,15 +232,15 @@ h1 {
 }
 
 .resume-tabs a:nth-child(3n + 1) {
-  --tape: url("assets/images/tape-1.png");
+  --tape: url("assets/images/scrapbook/tape-1.png");
 }
 
 .resume-tabs a:nth-child(3n + 2) {
-  --tape: url("assets/images/tape-2.png");
+  --tape: url("assets/images/scrapbook/tape-2.png");
 }
 
 .resume-tabs a:nth-child(3n) {
-  --tape: url("assets/images/tape-3.png");
+  --tape: url("assets/images/scrapbook/tape-3.png");
 }
 
 .resume-tabs a:nth-child(even) {
@@ -285,7 +285,7 @@ h1 {
   flex-direction: column;
   aspect-ratio: 1;
   padding: max(2.25rem, 15.5%) clamp(1rem, 7%, 3.5rem) clamp(0.8rem, 3dvh, 2.25rem);
-  background: url("assets/images/resume-paper.webp") center / 100% 100% no-repeat;
+  background: url("assets/images/scrapbook/resume-paper.webp") center / 100% 100% no-repeat;
   font-size: clamp(1rem, 1.8vw, 1.3rem);
   overflow-wrap: anywhere;
 }
