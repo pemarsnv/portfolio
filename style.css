@@ -51,12 +51,60 @@ h1 {
 }
 
 .welcome {
+  position: relative;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: clamp(0.85rem, 5dvh, 4rem);
   padding: clamp(0.65rem, 4dvh, 3rem) 1rem;
   text-align: center;
+}
+
+.welcome-collage {
+  position: absolute;
+  display: block;
+  width: min(17vw, 15rem, 37dvh);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 2px rgb(48 56 39 / 20%));
+}
+
+.welcome-collage--toulouse {
+  inset-block-start: clamp(1.25rem, 7dvh, 4rem);
+  inset-inline-start: max(1.2rem, calc((100% - 83rem) / 2));
+  rotate: -4deg;
+}
+
+.welcome-collage--madagascar {
+  inset-block-end: clamp(1.5rem, 6dvh, 3.5rem);
+  inset-inline-end: max(1.2rem, calc((100% - 83rem) / 2));
+  rotate: 3deg;
+}
+
+@media (max-width: 60rem) {
+  .welcome {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: clamp(0.7rem, 3dvh, 1.8rem);
+  }
+
+  .welcome h1,
+  .welcome-action {
+    grid-column: 1 / -1;
+  }
+
+  .welcome-collage {
+    position: static;
+    width: min(37vw, 23dvh, 10rem);
+  }
+
+  .welcome-collage--toulouse {
+    justify-self: end;
+  }
+
+  .welcome-collage--madagascar {
+    justify-self: start;
+  }
 }
 
 .welcome-intro {
@@ -123,6 +171,135 @@ h1 {
   .resume-tabs a,
   .page-arrow {
     transition: transform 160ms ease-out;
+  }
+}
+
+
+.home-takeoff .welcome-action {
+  z-index: 1;
+}
+
+.home-takeoff .welcome-sticker {
+  animation: usagi-windup 660ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+@keyframes usagi-windup {
+  from {
+    translate: var(--windup-start, 0 0);
+  }
+
+  to {
+    translate: 0 clamp(34px, 12.6dvh, 70px);
+  }
+}
+
+.home-to-resume::view-transition-old(root),
+.home-to-resume::view-transition-new(root) {
+  animation-duration: 740ms;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+.home-to-resume::view-transition-old(root) {
+  animation-name: home-slide-out;
+}
+
+.home-to-resume::view-transition-new(root) {
+  animation-name: resume-slide-in;
+}
+
+.file-slide-out body {
+  animation: home-slide-out 740ms cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+
+.file-slide-in body {
+  animation: resume-slide-in 740ms ease-out both;
+}
+
+@keyframes home-slide-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes resume-slide-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes paper-arrival {
+  from {
+    opacity: 0;
+    transform: translate(var(--arrival-x), var(--arrival-y)) rotate(var(--arrival-angle));
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome {
+    overflow: clip;
+  }
+
+  .welcome h1,
+  .welcome-action,
+  .welcome-collage {
+    animation: paper-arrival var(--arrival-duration, 850ms) cubic-bezier(0.16, 0.75, 0.3, 1)
+      var(--arrival-delay, 0ms) backwards;
+  }
+
+  .welcome h1 {
+    --arrival-x: -0.9rem;
+    --arrival-y: min(36dvh, 17rem);
+    --arrival-angle: -8deg;
+  }
+
+  .welcome-action {
+    --arrival-x: 2rem;
+    --arrival-y: min(24dvh, 11rem);
+    --arrival-angle: 9deg;
+    --arrival-delay: 100ms;
+  }
+
+  .welcome-action:has(.start-link:focus-visible) {
+    animation: none;
+  }
+
+  .welcome-collage--toulouse {
+    --arrival-x: min(33vw, 34rem);
+    --arrival-y: min(48dvh, 27rem);
+    --arrival-angle: 24deg;
+    --arrival-delay: 160ms;
+    --arrival-duration: 980ms;
+  }
+
+  .welcome-collage--madagascar {
+    --arrival-x: max(-33vw, -34rem);
+    --arrival-y: min(19dvh, 10rem);
+    --arrival-angle: -23deg;
+    --arrival-delay: 235ms;
+    --arrival-duration: 980ms;
+  }
+}
+
+@media (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .welcome-collage--toulouse {
+    --arrival-x: min(13vw, 5rem);
+    --arrival-y: min(17dvh, 7rem);
+  }
+
+  .welcome-collage--madagascar {
+    --arrival-x: max(-13vw, -5rem);
+    --arrival-y: min(15dvh, 6rem);
   }
 }
 
