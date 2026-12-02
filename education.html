@@ -6,7 +6,7 @@
     <meta name="description" content="education · pema rasoanaivo’s résumé.">
     <title>education · pema rasoanaivo</title>
     <link rel="icon" href="assets/images/usagi/hearts.webp" type="image/webp">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=nycu-heading">
     <script src="page-turn.js" defer></script>
   </head>
   <body class="resume-page">
@@ -51,9 +51,56 @@
           </a>
         </nav>
         <div class="resume-book">
-          <article class="resume-sheet">
-            <p>add your schools, qualifications, and dates here. you can also include coursework or achievements you’d like to highlight.</p>
-            <img class="page-rabbit" src="assets/images/usagi/education.webp" alt="">
+          <article class="resume-sheet education-sheet" aria-label="education">
+            <fieldset class="school-folders">
+              <legend class="visually-hidden">choose a school</legend>
+              <input type="radio" name="school" id="school-nycu" checked>
+              <label for="school-nycu">nycu taiwan</label>
+              <input type="radio" name="school" id="school-insa">
+              <label for="school-insa">insa toulouse</label>
+              <input type="radio" name="school" id="school-iut">
+              <label for="school-iut">iut rangueil</label>
+            </fieldset>
+            <div class="school-page school-page--nycu">
+              <div class="school-overview">
+                <figure class="school-polaroid">
+                  <img src="assets/images/scrapbook/nycu-campus.png" width="519" height="385" alt="nycu campus building in hsinchu">
+                </figure>
+                <div>
+                  <h2>NYCU Taiwan</h2>
+                  <p>📍 Hsinchu, Taiwan</p>
+                  <p> Spring Semester 2026</p>
+                  <p>Graduate exchange student at the Department of Computer Science</p>
+                  <ul class="school-highlights" aria-label="ranking highlights" role="list">
+                    <li><a href="https://cwur.org/2026/national-yang-ming-chiao-tung-university.php" target="_blank">#2 in Taiwan</a></li>
+                    <li><a href="https://www.topuniversities.com/asia-university-rankings/eastern-asia" target="_blank">#28 in East Asia</a></li>
+                  </ul>
+                </div>
+              </div>
+              <h3>Relevant coursework</h3>
+              <ul class="course-list" role="list">
+                <a href="https://timetable.nycu.edu.tw/?r=main/crsoutline&Acy=114&Sem=2&CrsNo=535521&lang=en-us" target="_blank">
+                  <li><img src="assets/images/scrapbook/course-buttons/button-02.png" alt=""><span>visual recognition and deep learning</span></li>
+                </a>
+                <a href="https://compiler-s26.github.io/" target="_blank">
+                  <li><img src="assets/images/scrapbook/course-buttons/button-05.png" alt=""><span>compiler design</span></li>
+                </a>                
+                <a href="https://timetable.nycu.edu.tw/?r=main/crsoutline&Acy=114&Sem=2&CrsNo=535503&lang=en-us" target="_blank">
+                  <li><img src="assets/images/scrapbook/course-buttons/button-12.png" alt=""><span>machine learning</span></li>
+                </a>
+                <a href="https://timetable.nycu.edu.tw/?r=main/crsoutline&Acy=114&Sem=2&CrsNo=515159&lang=en-us" target="_blank">
+                  <li><img src="assets/images/scrapbook/course-buttons/button-04.png" alt=""><span>logic design</span></li>
+                </a>
+                <a href="https://timetable.nycu.edu.tw/?r=main/crsoutline&Acy=114&Sem=2&CrsNo=535502&lang=en-us" target="_blank">
+                  <li><img src="assets/images/scrapbook/course-buttons/button-18.png" alt=""><span>operating system</span></li>
+                </a>
+                <a href="https://timetable.nycu.edu.tw/?r=main/crsoutline&Acy=114&Sem=2&CrsNo=535605&lang=en-us" target="_blank">
+                  <li><img src="assets/images/scrapbook/course-buttons/button-24.png" alt=""><span>game theory and its applications</span></li>
+                </a>
+              </ul>
+            </div>
+            <div class="school-page school-page--insa"><h2>insa toulouse</h2></div>
+            <div class="school-page school-page--iut"><h2>iut rangueil</h2></div>
           </article>
           <a class="page-arrow page-arrow--previous" href="resume.html" data-page-turn aria-label="previous page, about me">
             <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
