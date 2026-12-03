@@ -831,9 +831,8 @@ label[for="school-iut"],
 }
 
 .course-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 1rem clamp(0.9rem, 2vw, 1.6rem);
+  columns: 2 12rem;
+  column-gap: clamp(0.9rem, 2vw, 1.6rem);
   margin: 0;
   padding: 0;
   font-size: clamp(0.98rem, 1.75vw, 1.12rem);
@@ -842,7 +841,8 @@ label[for="school-iut"],
 }
 
 .course-list > li {
-  min-width: 0;
+  break-inside: avoid;
+  margin-block-end: 1rem;
 }
 
 .course-link {
