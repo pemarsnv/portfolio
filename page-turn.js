@@ -40,6 +40,12 @@ function prepareTakeoff() {
   return windup?.finished.catch(() => {}) ?? Promise.resolve();
 }
 
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.french-option')) {
+    window.alert('la version française arrive!/french version coming soon!');
+  }
+});
+
 document.addEventListener('click', async (event) => {
   const link = event.target.closest('a[data-page-turn]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
