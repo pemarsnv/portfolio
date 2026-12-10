@@ -9,7 +9,19 @@ function playPageTurn() {
 }
 
 const arrivingFromHome = location.hash === '#slide-from-home';
-if (arrivingFromHome || location.hash === '#page-turn') {
+const sectionArrival = {
+  '#section-from-left': 'from-left',
+  '#section-from-right': 'from-right',
+}[location.hash];
+
+if (arrivingFromHome || sectionArrival || location.hash === '#page-turn') {
+  if (sectionArrival && motionAllowed.matches) {
+    const section = document.querySelector('main.resume');
+    if (section) {
+      section.dataset.sectionEntrance = sectionArrival;
+    }
+  }
+
   const root = document.documentElement;
   if (arrivingFromHome && motionAllowed.matches) {
     document.body.addEventListener('animationstart', (event) => {
@@ -28,6 +40,20 @@ if (arrivingFromHome || location.hash === '#page-turn') {
 
 let pendingNavigation;
 
+function getSectionEntrance(link) {
+  const section = link.closest('main.resume');
+  if (!section) {
+    return;
+  }
+
+  const tabs = [...section.querySelectorAll('.resume-tabs a[data-page-turn]')];
+  const current = tabs.findIndex((tab) => tab.getAttribute('aria-current') === 'page');
+  const next = tabs.findIndex((tab) => tab.href === link.href);
+  if (current >= 0 && next >= 0 && current !== next) {
+    return next > current ? 'from-right' : 'from-left';
+  }
+}
+
 function prepareTakeoff() {
   const rabbit = document.querySelector('.welcome-sticker');
   if (!rabbit) {
@@ -43,6 +69,36 @@ function prepareTakeoff() {
 document.addEventListener('click', (event) => {
   if (event.target.closest('.french-option')) {
     window.alert('la version française arrive!/french version coming soon!');
+  }
+});
+
+document.addEventListener('click', (event) => {
+  const arrow = event.target.closest('button[data-notebook-step]');
+  if (!arrow) {
+    return;
+  }
+
+  const book = arrow.closest('.resume-book');
+  const spreads = [...book.querySelectorAll('.notebook-bookmarks input[type="radio"]')];
+  const currentIndex = spreads.findIndex((spread) => spread.checked);
+  const nextIndex = currentIndex + Number(arrow.dataset.notebookStep);
+  const nextSpread = spreads[nextIndex];
+  if (!nextSpread) {
+    return;
+  }
+
+  nextSpread.click();
+  playPageTurn();
+  book.querySelector('[data-notebook-status]').textContent =
+    `Spread ${nextIndex + 1} of ${spreads.length}`;
+
+  if (nextIndex === 0 || nextIndex === spreads.length - 1) {
+    book.querySelector(`[data-notebook-step="${-Number(arrow.dataset.notebookStep)}"]`).focus({ preventScroll: true });
+  }
+
+  const cover = book.querySelector('.notebook-cover');
+  if (cover.getBoundingClientRect().top < 0) {
+    cover.scrollIntoView({ block: 'start' });
   }
 });
 
@@ -65,8 +121,12 @@ document.addEventListener('click', async (event) => {
   }
 
   const slideFromHome = link.classList.contains('start-link') && motionAllowed.matches;
+  const sectionEntrance = motionAllowed.matches ? getSectionEntrance(link) : undefined;
   const destination = new URL(link.href);
   destination.hash = slideFromHome ? 'slide-from-home' : 'page-turn';
+  if (sectionEntrance) {
+    destination.hash = 'section-' + sectionEntrance;
+  }
   const takeoff = slideFromHome ? prepareTakeoff() : null;
 
   if (location.protocol === 'file:' && link.protocol === 'file:') {
@@ -118,6 +178,9 @@ document.addEventListener('click', async (event) => {
       }
 
       history.pushState(null, '', response.url);
+      if (sectionEntrance) {
+        main.dataset.sectionEntrance = sectionEntrance;
+      }
       document.querySelector('main').replaceWith(main);
       document.body.className = nextPage.body.className;
       document.title = nextPage.title;

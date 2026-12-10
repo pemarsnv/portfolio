@@ -6,8 +6,8 @@
     <meta name="description" content="work experience · pema rasoanaivo’s résumé.">
     <title>work experience · pema rasoanaivo</title>
     <link rel="icon" type="image/png" sizes="128x128" href="assets/images/icons/me-drawn-favicon.png">
-    <link rel="stylesheet" href="style.css?v=mobile-school-overview">
-    <script src="page-turn.js?v=french-option" defer></script>
+    <link rel="stylesheet" href="style.css?v=notebook-orange-highlight">
+    <script src="page-turn.js?v=notebook-arrows" defer></script>
   </head>
   <body class="resume-page">
     <main class="resume">
@@ -51,7 +51,7 @@
             <span>work experience</span><img src="assets/images/usagi/work.webp" alt="">
           </a>
           <a href="personal-projects.html" data-page-turn>
-            <span>personal projects</span><img src="assets/images/usagi/projects.webp" alt="">
+            <span>projects</span><img src="assets/images/usagi/projects.webp" alt="">
           </a>
           <a href="skills.html" data-page-turn>
             <span>skills</span><img src="assets/images/usagi/skills.webp" alt="">
@@ -61,15 +61,105 @@
           </a>
         </nav>
         <div class="resume-book">
-          <article class="resume-sheet">
-            <p>add your roles, organisations, and dates here. describe the work you did and the impact it had.</p>
+          <article class="resume-sheet notebook" aria-label="Work experience">
+            <fieldset class="notebook-bookmarks">
+              <legend class="visually-hidden">Choose a notebook spread</legend>
+              <input type="radio" name="notebook-spread" id="notebook-1" aria-controls="notebook-spread-1" checked>
+              <label for="notebook-1">mobile developer</label>
+              <input type="radio" name="notebook-spread" id="notebook-1-continuation" aria-controls="notebook-spread-1-continuation" hidden>
+              <input type="radio" name="notebook-spread" id="notebook-2" aria-controls="notebook-spread-2">
+              <label for="notebook-2">it assistant</label>
+              <input type="radio" name="notebook-spread" id="notebook-3" aria-controls="notebook-spread-3">
+              <label for="notebook-3">other experiences</label>
+            </fieldset>
+            <div class="notebook-cover">
+              <div class="notebook-spread mobile-developer-spread" id="notebook-spread-1">
+                <section class="notebook-leaf">
+                  <div class="mobile-developer-company">
+                    <div>
+                      <h2>Tentacle Studio SaaS</h2>
+                      <h3>Software Engineer Intern</h3>
+                      <p class="mobile-developer-period"><span>🗓️ June 2026 - Present &nbsp; </span> <span>📍 Remote &nbsp;</span></p>
+                    </div>
+                    <img class="mobile-developer-sticker" src="assets/images/scrapbook/tentacle-studio-sticker.png" width="300" height="300" alt="">
+                  </div>
+                  <p>Contributing to the development of an Android pétanque tracker app with 50,000+ downloads.</p>
+                  <h4 class="mobile-developer-section-heading">Main responsibilities :</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Developed Android features for recording matches, ends, throws, teams and players.</li>
+                    <li>Developed and maintained a Node.js Parse Server API backend.</li>
+                  </ul>
+                  <div class="mobile-developer-note">
+                    <ul class="mobile-developer-skills" role="list" aria-label="Technologies">
+                      <li><img src="assets/images/scrapbook/skills/android-studio.png" width="192" height="192" alt="Android Studio" title="Android Studio"></li>
+                      <li><img src="assets/images/scrapbook/skills/java.png" width="192" height="192" alt="Java" title="Java"></li>
+                      <li><img src="assets/images/scrapbook/skills/node-js.png" width="192" height="192" alt="Node.js" title="Node.js"></li>
+                      <li><img src="assets/images/scrapbook/skills/javascript.png" width="136" height="192" alt="JavaScript" title="JavaScript"></li>
+                      <li><img src="assets/images/scrapbook/skills/objectbox.png" width="192" height="192" alt="ObjectBox" title="ObjectBox"></li>
+                      <li><img src="assets/images/scrapbook/skills/docker.png" width="192" height="192" alt="Docker" title="Docker"></li>
+                      <li><img src="assets/images/scrapbook/skills/git.png" width="192" height="192" alt="Git" title="Git"></li>
+                      <li><img src="assets/images/scrapbook/skills/rest-api.png" width="192" height="192" alt="REST APIs" title="REST APIs"></li>
+                      <li><img src="assets/images/scrapbook/skills/parse-server.png" width="192" height="192" alt="Parse Server" title="Parse Server"></li>
+                      <li><img src="assets/images/scrapbook/skills/codex.png" width="192" height="192" alt="Codex" title="Codex"></li>
+                    </ul>
+                  </div>
+                  
+
+                </section>
+                <section class="notebook-leaf">
+                  <h4 class="mobile-developer-section-heading">Highlights</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Developed Android features for recording matches, ends, throws, teams and players.</li>
+                    <li>Contributed to the development of the companion web application using React.</li>
+                    <li>Developed and maintained a Node.js Parse Server API backend.</li>
+                    <li>Implemented CRUD workflows for data synchronization.</li>
+                  </ul>
+                </section>
+              </div>
+              <div class="notebook-spread mobile-developer-spread" id="notebook-spread-1-continuation">
+                <section class="notebook-leaf">
+                  <h4 class="mobile-developer-section-heading">Highlights (continued)</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Implemented JSON validation and error handling for cloud function responses.</li>
+                    <li>Containerized the local development environment with Docker Compose, including MongoDB, Parse Server and Parse Dashboard.</li>
+                    <li>Contributed to UI redesigns and feature-related decision-making, helping improve the user experience and guide implementation choices.</li>
+                    <li>Implemented a statistics page for analyzing and visualizing application data.</li>
+                  </ul>
+                </section>
+                <section class="notebook-leaf">
+                  <h4 class="mobile-developer-section-heading">Highlights (continued)</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Leveraged the AI-assisted development tool Codex to accelerate implementation and debugging while validating generated solutions and maintaining code quality.</li>
+                    <li>Established QA practices through Android build validation, regression testing, Firebase Crashlytics and JSON contract validation.</li>
+                    <li>Applied CI/CD and collaborative practices through Git branch management, code reviews and systematic validation of changes before integration.</li>
+                  </ul>
+                </section>
+              </div>
+              <div class="notebook-spread" id="notebook-spread-2">
+                <section class="notebook-leaf">
+                  <h2>roles</h2>
+                </section>
+                <section class="notebook-leaf">
+                  <h2>responsibilities</h2>
+                </section>
+              </div>
+              <div class="notebook-spread" id="notebook-spread-3">
+                <section class="notebook-leaf">
+                  <h2>outcomes</h2>
+                </section>
+                <section class="notebook-leaf">
+                  <h2>what i learned</h2>
+                </section>
+              </div>
+            </div>
           </article>
-          <a class="page-arrow page-arrow--previous" href="education.html" data-page-turn aria-label="previous page, education">
+          <button type="button" class="page-arrow page-arrow--previous" data-notebook-step="-1" aria-label="Previous notebook spread">
             <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
-          </a>
-          <a class="page-arrow page-arrow--next" href="personal-projects.html" data-page-turn aria-label="next page, personal projects">
+          </button>
+          <button type="button" class="page-arrow page-arrow--next" data-notebook-step="1" aria-label="Next notebook spread">
             <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
-          </a>
+          </button>
+          <p class="visually-hidden" data-notebook-status role="status"></p>
         </div>
       </div>
     </main>

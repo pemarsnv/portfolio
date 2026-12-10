@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="personal projects · pema rasoanaivo’s résumé.">
-    <title>personal projects · pema rasoanaivo</title>
+    <meta name="description" content="projects · pema rasoanaivo’s résumé.">
+    <title>projects · pema rasoanaivo</title>
     <link rel="icon" type="image/png" sizes="128x128" href="assets/images/icons/me-drawn-favicon.png">
-    <link rel="stylesheet" href="style.css?v=mobile-school-overview">
-    <script src="page-turn.js?v=french-option" defer></script>
+    <link rel="stylesheet" href="style.css?v=notebook-orange-highlight">
+    <script src="page-turn.js?v=notebook-arrows" defer></script>
   </head>
   <body class="resume-page">
     <main class="resume">
@@ -15,17 +15,7 @@
         <a class="home-link" href="index.html" aria-label="home">
           <img src="assets/images/icons/home-chevron.png" width="234" height="163" alt="">
         </a>
-        <h1 class="section-title" aria-label="personal projects">
-          <span class="title-word" aria-hidden="true">
-            <img src="assets/images/letters/section-titles/p.png" width="179" height="165" alt="">
-            <img src="assets/images/letters/section-titles/e.png" width="102" height="135" alt="">
-            <img src="assets/images/letters/section-titles/r.png" width="141" height="169" alt="">
-            <img src="assets/images/letters/section-titles/s.png" width="134" height="151" alt="">
-            <img src="assets/images/letters/section-titles/o.png" width="152" height="171" alt="">
-            <img src="assets/images/letters/section-titles/n.png" width="129" height="135" alt="">
-            <img src="assets/images/letters/section-titles/a.png" width="134" height="137" alt="">
-            <img src="assets/images/letters/section-titles/l.png" width="115" height="154" alt="">
-          </span>
+        <h1 class="section-title" aria-label="projects">
           <span class="title-word" aria-hidden="true">
             <img src="assets/images/letters/section-titles/p.png" width="179" height="165" alt="">
             <img src="assets/images/letters/section-titles/r.png" width="141" height="169" alt="">
@@ -53,7 +43,7 @@
             <span>work experience</span><img src="assets/images/usagi/work.webp" alt="">
           </a>
           <a href="personal-projects.html" data-page-turn aria-current="page">
-            <span>personal projects</span><img src="assets/images/usagi/projects.webp" alt="">
+            <span>projects</span><img src="assets/images/usagi/projects.webp" alt="">
           </a>
           <a href="skills.html" data-page-turn>
             <span>skills</span><img src="assets/images/usagi/skills.webp" alt="">
@@ -63,15 +53,26 @@
           </a>
         </nav>
         <div class="resume-book">
-          <article class="resume-sheet">
-            <p>add the projects you’d like to share here. describe what you made, what you learned, and where people can see it.</p>
+          <article class="resume-sheet project-sheet" aria-label="Projects">
+            <fieldset class="project-folders">
+              <legend class="visually-hidden">Choose a project</legend>
+              <input type="radio" name="project" id="project-one" checked>
+              <label for="project-one" class="project-folder--one">Project 1</label>
+              <input type="radio" name="project" id="project-two">
+              <label for="project-two" class="project-folder--two">Project 2</label>
+              <input type="radio" name="project" id="project-three">
+              <label for="project-three" class="project-folder--three">Project 3</label>
+            </fieldset>
+            <section class="project-page project-folder--one">
+              <h2>Project 1</h2>
+            </section>
+            <section class="project-page project-folder--two">
+              <h2>Project 2</h2>
+            </section>
+            <section class="project-page project-folder--three">
+              <h2>Project 3</h2>
+            </section>
           </article>
-          <a class="page-arrow page-arrow--previous" href="work-experience.html" data-page-turn aria-label="previous page, work experience">
-            <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
-          </a>
-          <a class="page-arrow page-arrow--next" href="skills.html" data-page-turn aria-label="next page, skills">
-            <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
-          </a>
         </div>
       </div>
     </main>

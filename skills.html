@@ -6,8 +6,8 @@
     <meta name="description" content="skills · pema rasoanaivo’s résumé.">
     <title>skills · pema rasoanaivo</title>
     <link rel="icon" type="image/png" sizes="128x128" href="assets/images/icons/me-drawn-favicon.png">
-    <link rel="stylesheet" href="style.css?v=mobile-school-overview">
-    <script src="page-turn.js?v=french-option" defer></script>
+    <link rel="stylesheet" href="style.css?v=notebook-orange-highlight">
+    <script src="page-turn.js?v=notebook-arrows" defer></script>
   </head>
   <body class="resume-page">
     <main class="resume">
@@ -41,7 +41,7 @@
             <span>work experience</span><img src="assets/images/usagi/work.webp" alt="">
           </a>
           <a href="personal-projects.html" data-page-turn>
-            <span>personal projects</span><img src="assets/images/usagi/projects.webp" alt="">
+            <span>projects</span><img src="assets/images/usagi/projects.webp" alt="">
           </a>
           <a href="skills.html" data-page-turn aria-current="page">
             <span>skills</span><img src="assets/images/usagi/skills.webp" alt="">
@@ -51,15 +51,51 @@
           </a>
         </nav>
         <div class="resume-book">
-          <article class="resume-sheet">
-            <p>list the tools, languages, and skills you’d like to highlight here.</p>
+          <article class="resume-sheet notebook" aria-label="Skills">
+            <fieldset class="notebook-bookmarks">
+              <legend class="visually-hidden">Choose a notebook spread</legend>
+              <input type="radio" name="notebook-spread" id="notebook-1" aria-controls="notebook-spread-1" checked>
+              <label for="notebook-1">android dev</label>
+              <input type="radio" name="notebook-spread" id="notebook-2" aria-controls="notebook-spread-2">
+              <label for="notebook-2">technical</label>
+              <input type="radio" name="notebook-spread" id="notebook-3" aria-controls="notebook-spread-3">
+              <label for="notebook-3">other skills</label>
+            </fieldset>
+            <div class="notebook-cover">
+              <div class="notebook-spread" id="notebook-spread-1">
+                <section class="notebook-leaf">
+                  <h2>skills</h2>
+                  <p>list the tools, languages, and skills you’d like to highlight here.</p>
+                </section>
+                <section class="notebook-leaf">
+                  <h2>highlights</h2>
+                </section>
+              </div>
+              <div class="notebook-spread" id="notebook-spread-2">
+                <section class="notebook-leaf">
+                  <h2>programming</h2>
+                </section>
+                <section class="notebook-leaf">
+                  <h2>tools and frameworks</h2>
+                </section>
+              </div>
+              <div class="notebook-spread" id="notebook-spread-3">
+                <section class="notebook-leaf">
+                  <h2>languages</h2>
+                </section>
+                <section class="notebook-leaf">
+                  <h2>other skills</h2>
+                </section>
+              </div>
+            </div>
           </article>
-          <a class="page-arrow page-arrow--previous" href="personal-projects.html" data-page-turn aria-label="previous page, personal projects">
+          <button type="button" class="page-arrow page-arrow--previous" data-notebook-step="-1" aria-label="Previous notebook spread">
             <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
-          </a>
-          <a class="page-arrow page-arrow--next" href="contact.html" data-page-turn aria-label="next page, contact me">
+          </button>
+          <button type="button" class="page-arrow page-arrow--next" data-notebook-step="1" aria-label="Next notebook spread">
             <img src="assets/images/icons/page-arrow.webp" width="420" height="141" alt="">
-          </a>
+          </button>
+          <p class="visually-hidden" data-notebook-status role="status"></p>
         </div>
       </div>
     </main>

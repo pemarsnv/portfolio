@@ -549,6 +549,18 @@ h1 {
   min-height: 2.75rem;
 }
 
+button.page-arrow {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.resume-book:has(#notebook-1:checked) > .page-arrow--previous,
+.resume-book:has(#notebook-3:checked) > .page-arrow--next {
+  visibility: hidden;
+}
+
 .page-arrow img {
   display: block;
   width: 100%;
@@ -648,18 +660,18 @@ h1 {
   white-space: nowrap;
 }
 
-.education-sheet {
+:is(.education-sheet, .project-sheet) {
   width: 100%;
   --nycu-folder: var(--butter);
-  --insa-folder: #ade0dc;
-  --iut-folder: #e0bbad;
+  --insa-folder: #e8d9bd;
+  --iut-folder: #cfaf92;
   min-height: max(0px, calc(var(--sheet-limit) - 3.3rem));
   aspect-ratio: auto;
   padding: 0.55rem 0 0;
   background: none;
 }
 
-.school-folders {
+:is(.school-folders, .project-folders) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.2rem;
@@ -668,14 +680,14 @@ h1 {
   border: 0;
 }
 
-.school-folders input {
+:is(.school-folders, .project-folders) input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-.school-folders label {
+:is(.school-folders, .project-folders) label {
   display: grid;
   place-items: center;
   min-height: 2.5rem;
@@ -703,16 +715,32 @@ label[for="school-iut"],
   --folder-color: var(--iut-folder);
 }
 
-.school-folders input:checked + label {
+:is(.school-folders, .project-folders) input:checked + label {
   --folder-fill: var(--folder-color);
 }
 
-.school-folders input:focus-visible + label {
+:is(.school-folders, .project-folders) input:is(:checked, :focus-visible) + label {
+  margin-block-start: -0.4rem;
+}
+
+@media (hover: hover) {
+  :is(.school-folders, .project-folders) label:hover {
+    margin-block-start: -0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.school-folders, .project-folders) label {
+    transition: margin-block-start 140ms ease-out;
+  }
+}
+
+:is(.school-folders, .project-folders) input:focus-visible + label {
   outline: 2px dashed var(--slate);
   outline-offset: -4px;
 }
 
-.school-page {
+:is(.school-page, .project-page) {
   display: none;
   flex: 1;
   padding: clamp(0.85rem, 3vw, 1.45rem);
@@ -749,6 +777,20 @@ label[for="school-iut"],
   rotate: -6deg;
 }
 
+.school-polaroid::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -0.55rem;
+  inset-inline-start: 11%;
+  width: 1.8rem;
+  height: clamp(2.15rem, 5.5vw, 3.2rem);
+  background: url("assets/images/scrapbook/education-paper-clip.png") center / contain no-repeat;
+  filter: drop-shadow(1px 1px 1px rgb(36 63 64 / 24%));
+  rotate: 11deg;
+  pointer-events: none;
+}
+
 .school-polaroid img {
   position: absolute;
   inset: 0.45rem 0.45rem 1.9rem;
@@ -757,7 +799,7 @@ label[for="school-iut"],
   object-fit: cover;
 }
 
-.school-page h2 {
+:is(.school-page, .project-page) h2 {
   margin: 0;
   font-size: clamp(1.60rem, 3vw, 2.1rem);
   font-weight: 600;
@@ -773,7 +815,7 @@ label[for="school-iut"],
   font-size: clamp(2.25rem, 4.65vw, 3.25rem);
 }
 
-.school-page p {
+:is(.school-page, .project-page) p {
   margin: 0;
   font-size: clamp(0.92rem, 1.65vw, 1.1rem);
   line-height: 1.4;
@@ -812,7 +854,7 @@ label[for="school-iut"],
   text-decoration: none;
 }
 
-.school-page h3 {
+:is(.school-page, .project-page) h3 {
   margin: clamp(1rem, 3dvh, 1.6rem) 0 0.65rem;
   font-size: clamp(1.1rem, 1.9vw, 1.25rem);
   font-weight: 600;
@@ -876,8 +918,8 @@ label[for="school-iut"],
   margin: -2.25rem 0.5rem 0 0;
 }
 
-.school-folders label,
-.school-page {
+:is(.school-folders, .project-folders) label,
+:is(.school-page, .project-page) {
   --folder-wash: color-mix(in srgb, var(--folder-fill) 73%, transparent);
   background-color: var(--folder-fill);
   background-image: linear-gradient(var(--folder-wash), var(--folder-wash)),
@@ -1019,4 +1061,365 @@ label[for="school-iut"],
   .school-overview > div > :not(h2) {
     grid-column: 1 / -1;
   }
+}
+
+.project-folder--one {
+  --folder-color: var(--nycu-folder);
+}
+
+.project-folder--two {
+  --folder-color: var(--iut-folder);
+}
+
+.project-folder--three {
+  --folder-color: var(--insa-folder);
+}
+
+.project-sheet:has(#project-one:checked) .project-page.project-folder--one,
+.project-sheet:has(#project-two:checked) .project-page.project-folder--two,
+.project-sheet:has(#project-three:checked) .project-page.project-folder--three {
+  display: block;
+}
+
+.project-page {
+  font-family: Sniglet, Quicksand, sans-serif;
+}
+
+.project-page h2 {
+  font-family: "Nerko One", Sniglet, sans-serif;
+  font-weight: 400;
+}
+
+.notebook {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(22%, 7.6rem);
+  align-items: start;
+  gap: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  padding: 0.55rem 0 0;
+  background: none;
+  overflow-wrap: anywhere;
+}
+
+.notebook-bookmarks {
+  grid-area: 1 / 2;
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 0;
+  margin: clamp(0.7rem, 3vw, 1.5rem) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.notebook-bookmarks input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.notebook-bookmarks label {
+  --tape-position: 5%;
+  position: relative;
+  z-index: 0;
+  margin-inline-start: -0.38rem;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.22rem 0.15rem 0.22rem 0.55rem;
+  font-size: clamp(0.72rem, 1.6vw, 1rem);
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+
+.notebook-bookmarks label::before {
+  content: "";
+  position: absolute;
+  inset: 0.12rem 0;
+  z-index: -1;
+  background: url("assets/images/scrapbook/notebook-bookmarks.jpg")
+    center var(--tape-position) / 140% 580% no-repeat;
+  clip-path: polygon(2% 1%, 99% 0, 98% 46%, 100% 100%, 2% 99%, 3% 63%, 0 38%);
+}
+
+.notebook-bookmarks label:nth-of-type(2) {
+  --tape-position: 33.3%;
+}
+
+.notebook-bookmarks label:nth-of-type(3) {
+  --tape-position: 63.7%;
+}
+
+.notebook:has(#notebook-1-continuation:checked) label[for="notebook-1"],
+.notebook-bookmarks input:checked + label {
+  z-index: 2;
+  margin-inline-start: -0.95rem;
+  font-weight: 700;
+}
+
+.notebook:has(#notebook-1-continuation:checked) label[for="notebook-1"],
+.notebook-bookmarks input:is(:checked, :focus-visible) + label {
+  margin-inline-end: -0.45rem;
+}
+
+@media (hover: hover) {
+  .notebook-bookmarks label:hover {
+    margin-inline-end: -0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notebook-bookmarks label {
+    transition: margin-inline-end 140ms ease-out;
+  }
+}
+
+.notebook-bookmarks input:focus-visible + label {
+  outline: 2px dashed currentColor;
+  outline-offset: -3px;
+}
+
+.notebook-cover {
+  container-type: inline-size;
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  border-radius: 0.7rem;
+  background: url("assets/images/scrapbook/notebook-graph-paper.png") center 37% / 111.9% 157.4% no-repeat;
+  box-shadow: 0 0.2rem 0.5rem rgb(53 40 24 / 16%);
+}
+
+.notebook-spread {
+  position: relative;
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  block-size: max(26rem, calc(100cqw / 1.4));
+  align-content: start;
+  overflow: auto;
+}
+
+.notebook:has(#notebook-1-continuation:checked) #notebook-spread-1-continuation,
+.notebook:has(#notebook-1:checked) #notebook-spread-1,
+.notebook:has(#notebook-2:checked) #notebook-spread-2,
+.notebook:has(#notebook-3:checked) #notebook-spread-3 {
+  display: grid;
+}
+
+.notebook-leaf {
+  min-width: 0;
+  padding: clamp(0.9rem, 3vw, 1.75rem);
+}
+
+.notebook-leaf h2 {
+  margin: 0 0 0.55rem;
+  font: 400 clamp(1.2rem, 3vw, 1.9rem)/1.1 "Nerko One", Sophiecomic, sans-serif;
+}
+
+.notebook-leaf p {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.6vw, 1.08rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume[data-section-entrance] .resume-book > .resume-sheet {
+    animation: section-entrance 240ms ease-out;
+  }
+
+  .resume[data-section-entrance="from-right"] {
+    --section-start-x: 0.9rem;
+  }
+
+  .resume[data-section-entrance="from-left"] {
+    --section-start-x: -0.9rem;
+  }
+
+  @keyframes section-entrance {
+    from {
+      opacity: 0;
+      translate: var(--section-start-x, 0) 0;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+.mobile-developer-spread {
+  block-size: max(30rem, calc(100cqw / 1.4));
+  font-family: Sniglet, Quicksand, sans-serif;
+  font-size: clamp(0.80rem, 1.95cqw, 0.93rem);
+  line-height: 1.32;
+}
+
+.mobile-developer-spread .notebook-leaf {
+  padding: clamp(0.7rem, 3cqw, 1.3rem);
+}
+
+@container (width < 26rem) {
+  .notebook-spread {
+    block-size: clamp(35rem, 140cqw, 37rem);
+  }
+
+  .mobile-developer-spread {
+    block-size: clamp(42rem, 170cqw, 45rem);
+    grid-template-columns: minmax(0, 1fr);
+    background: url("assets/images/scrapbook/notebook-graph-paper.png")
+      9.75% 37% / 223.8% 157.4% no-repeat;
+    border-radius: 0.7rem;
+  }
+
+  .mobile-developer-spread .notebook-leaf + .notebook-leaf {
+    padding-block-start: 0;
+  }
+}
+
+.mobile-developer-spread h2 {
+  font-size: clamp(1.1rem, 3.65cqw, 1.62rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.mobile-developer-spread h3 {
+  margin: 0;
+  font-size: clamp(0.89rem, 2.78cqw, 1.10rem);
+  line-height: 1.25;
+}
+
+.mobile-developer-spread p {
+  font-size: inherit;
+}
+
+.mobile-developer-company {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(1.75rem, 17%, 4rem);
+  align-items: center;
+  gap: clamp(0.25rem, 0.8vw, 0.55rem);
+  margin-block-end: 0.65rem;
+  break-inside: avoid;
+}
+
+.mobile-developer-company h2 {
+  mix-blend-mode: multiply;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.mobile-developer-company h2::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 20% -0.18rem 5%;
+  background: url("assets/images/scrapbook/tentacle-title-highlighter.png")
+    center / 111% 400% no-repeat;
+  opacity: 0.7;
+}
+
+.mobile-developer-company > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.mobile-developer-sticker {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: 8deg;
+  filter: drop-shadow(0 1px 1px rgb(53 40 24 / 25%));
+}
+
+.mobile-developer-company .mobile-developer-period {
+  font-size: 0.80rem;
+  line-height: 1.35;
+}
+
+.mobile-developer-experience {
+  margin: 0;
+  padding-inline-start: 1.15em;
+}
+
+.mobile-developer-experience li {
+  break-inside: avoid;
+}
+
+.mobile-developer-experience li + li {
+  margin-block-start: 0.3rem;
+}
+
+.mobile-developer-section-heading {
+  margin: 0 0 0.4rem;
+  font: 400 clamp(0.97rem, 3.1cqw, 1.24rem)/1.15 "Nerko One", Sniglet, sans-serif;
+  break-after: avoid;
+}
+
+.mobile-developer-spread p + .mobile-developer-section-heading {
+  margin-block-start: 0.65rem;
+}
+
+.mobile-developer-note {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: min(94%, 17rem);
+  min-width: 0;
+  aspect-ratio: 1.45;
+  margin: 0.75rem auto 0;
+  padding: 0.9rem 12% 0.65rem;
+  rotate: -2deg;
+}
+
+.mobile-developer-note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -10% -10%;
+  background: url("assets/images/scrapbook/technology-note.png?v=corner-tape") center / 100% 100% no-repeat;
+  clip-path: polygon(
+    11.8% 31.4%, 16.6% 25.6%, 16.6% 19.8%, 20.9% 19.8%, 26.5% 12.8%,
+    30.4% 18.6%, 29.4% 19.8%, 70.4% 19.8%, 74.0% 13.0%, 79.9% 19.8%,
+    84.7% 19.8%, 84.7% 24.8%, 90.1% 30.2%, 88.7% 39.2%, 84.5% 35.0%,
+    84.2% 70.8%, 89.0% 71.8%, 76.0% 93.4%, 71.2% 92.2%, 70.8% 89.8%,
+    73.8% 85.0%, 30.5% 84.8%, 31.6% 87.4%, 28.9% 91.6%, 26.5% 91.8%,
+    20.9% 84.8%, 16.8% 84.8%, 16.8% 80.6%, 13.7% 76.4%, 14.9% 71.4%,
+    16.0% 68.2%, 16.8% 69.0%, 16.8% 36.8%, 15.8% 37.6%, 13.9% 36.4%
+  );
+}
+
+.mobile-developer-skills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.2rem, 0.8cqw, 0.45rem);
+  max-width: 20rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-developer-skills img {
+  display: block;
+  width: min(100%, 2.2rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-inline: auto;
+  rotate: -7deg;
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 -1px 0 #fff) drop-shadow(0 1px 0 #fff)
+    drop-shadow(0 2px 1px rgb(53 40 24 / 24%));
+}
+
+.mobile-developer-skills li:nth-child(even) img {
+  rotate: 7deg;
+}
+
+.mobile-developer-skills li:nth-child(3n) img {
+  rotate: -2deg;
 }
