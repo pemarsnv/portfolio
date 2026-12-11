@@ -6,7 +6,7 @@
     <meta name="description" content="work experience · pema rasoanaivo’s résumé.">
     <title>work experience · pema rasoanaivo</title>
     <link rel="icon" type="image/png" sizes="128x128" href="assets/images/icons/me-drawn-favicon.png">
-    <link rel="stylesheet" href="style.css?v=notebook-orange-highlight">
+    <link rel="stylesheet" href="style.css?v=notebook-note-direct-gap">
     <script src="page-turn.js?v=notebook-arrows" defer></script>
   </head>
   <body class="resume-page">
@@ -65,7 +65,7 @@
             <fieldset class="notebook-bookmarks">
               <legend class="visually-hidden">Choose a notebook spread</legend>
               <input type="radio" name="notebook-spread" id="notebook-1" aria-controls="notebook-spread-1" checked>
-              <label for="notebook-1">mobile developer</label>
+              <label for="notebook-1">swe intern</label>
               <input type="radio" name="notebook-spread" id="notebook-1-continuation" aria-controls="notebook-spread-1-continuation" hidden>
               <input type="radio" name="notebook-spread" id="notebook-2" aria-controls="notebook-spread-2">
               <label for="notebook-2">it assistant</label>
@@ -84,11 +84,6 @@
                     <img class="mobile-developer-sticker" src="assets/images/scrapbook/tentacle-studio-sticker.png" width="300" height="300" alt="">
                   </div>
                   <p>Contributing to the development of an Android pétanque tracker app with 50,000+ downloads.</p>
-                  <h4 class="mobile-developer-section-heading">Main responsibilities :</h4>
-                  <ul class="mobile-developer-experience">
-                    <li>Developed Android features for recording matches, ends, throws, teams and players.</li>
-                    <li>Developed and maintained a Node.js Parse Server API backend.</li>
-                  </ul>
                   <div class="mobile-developer-note">
                     <ul class="mobile-developer-skills" role="list" aria-label="Technologies">
                       <li><img src="assets/images/scrapbook/skills/android-studio.png" width="192" height="192" alt="Android Studio" title="Android Studio"></li>
@@ -103,35 +98,59 @@
                       <li><img src="assets/images/scrapbook/skills/codex.png" width="192" height="192" alt="Codex" title="Codex"></li>
                     </ul>
                   </div>
-                  
-
+                  <h4 class="mobile-developer-section-heading">Android development</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Implemented Android features in Java, from data models through activities and adapters.</li>
+                    <li>Updated layouts, navigation and user feedback as features evolved.</li>
+                    <li>Contributed to UI decisions and translated said decisions into implementation changes.</li>
+                  </ul>
                 </section>
                 <section class="notebook-leaf">
-                  <h4 class="mobile-developer-section-heading">Highlights</h4>
+                  <h4 class="mobile-developer-section-heading">Backend and API</h4>
                   <ul class="mobile-developer-experience">
-                    <li>Developed Android features for recording matches, ends, throws, teams and players.</li>
-                    <li>Contributed to the development of the companion web application using React.</li>
-                    <li>Developed and maintained a Node.js Parse Server API backend.</li>
-                    <li>Implemented CRUD workflows for data synchronization.</li>
+                    <li>Developed and maintained a Node.js backend using Parse Server.</li>
+                    <li>Implemented CRUD workflows and cloud functions to create, update, retrieve, and delete application data.</li>
+                    <li>Defined and validated JSON contracts for API responses, including error cases.</li>
+                  </ul>
+                  <h4 class="mobile-developer-section-heading">Data synchronization</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Built and improved synchronization workflows between ObjectBox storage and cloud data.</li>
+                    <li>Handled record creation, updates, deletions, and data dependencies.</li>
+                    <li>Resolved edge cases involving missing relationships, deleted records and concurrency.</li>
+                  </ul>
+                  <h4 class="mobile-developer-section-heading">Containerization</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Containerized the local backend environment with Docker Compose, MongoDB, Parse Server, and Parse Dashboard.</li>
                   </ul>
                 </section>
               </div>
               <div class="notebook-spread mobile-developer-spread" id="notebook-spread-1-continuation">
                 <section class="notebook-leaf">
-                  <h4 class="mobile-developer-section-heading">Highlights (continued)</h4>
+                  <h4 class="mobile-developer-section-heading">Quality assurance</h4>
                   <ul class="mobile-developer-experience">
-                    <li>Implemented JSON validation and error handling for cloud function responses.</li>
-                    <li>Containerized the local development environment with Docker Compose, including MongoDB, Parse Server and Parse Dashboard.</li>
+                    <li>Added unit tests</li>
+                    <li>plan de test</li>
                     <li>Contributed to UI redesigns and feature-related decision-making, helping improve the user experience and guide implementation choices.</li>
-                    <li>Implemented a statistics page for analyzing and visualizing application data.</li>
+                    <li>propre code review</li>
+                  </ul>
+                  <h4 class="mobile-developer-section-heading">Version control and collaboration</h4>
+                  <ul class="mobile-developer-experience">
+                    <li>Developed work across feature branches and integrated changes through merges and rebases.</li>
+                    <li>- Documented implementation decisions, data behavior, and test scenarios for review.</li>
+                    <li>mise en place de code reviews, learned to incorporate code review feedback.</li>
+                  </ul>
+                  <h4 class="mobile-developer-section-heading">AI usage</h4>
+                  <ul class="mobile-developer-experience">
+                    <li> codex bzbzbzbz </li>
                   </ul>
                 </section>
                 <section class="notebook-leaf">
-                  <h4 class="mobile-developer-section-heading">Highlights (continued)</h4>
+                  <h4 class="mobile-developer-section-heading">Statistics and data visualization</h4>
                   <ul class="mobile-developer-experience">
-                    <li>Leveraged the AI-assisted development tool Codex to accelerate implementation and debugging while validating generated solutions and maintaining code quality.</li>
-                    <li>Established QA practices through Android build validation, regression testing, Firebase Crashlytics and JSON contract validation.</li>
-                    <li>Applied CI/CD and collaborative practices through Git branch management, code reviews and systematic validation of changes before integration.</li>
+                    <li>Developed data aggregation and filtering logic for analytical views.</li>
+                    <li>- Implemented and refined charts, summaries, and detailed data views.</li>
+                    <li>- Improved handling of date ranges, empty datasets, changing data, and navigation state.</li>
+                    <li>- Investigated calculation errors and aligned displayed results with underlying records.</li>
                   </ul>
                 </section>
               </div>

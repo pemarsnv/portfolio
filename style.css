@@ -518,6 +518,22 @@ h1 {
   align-self: start;
 }
 
+.resume-book:has(> .notebook) {
+  --notebook-bookmark-width: min(22%, 7.6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr)) var(--notebook-bookmark-width);
+  column-gap: 0;
+}
+
+.resume-book:has(> .notebook) > .page-arrow--previous {
+  justify-self: end;
+  margin-inline-end: 0.275rem;
+}
+
+.resume-book:has(> .notebook) > .page-arrow--next {
+  justify-self: start;
+  margin-inline-start: 0.275rem;
+}
+
 .resume-sheet {
   grid-area: 1 / 1 / 2 / -1;
   width: min(100%, 33rem, var(--sheet-limit));
@@ -1092,7 +1108,7 @@ label[for="school-iut"],
 
 .notebook {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(22%, 7.6rem);
+  grid-template-columns: minmax(0, 1fr) var(--notebook-bookmark-width, min(22%, 7.6rem));
   align-items: start;
   gap: 0;
   width: 100%;
@@ -1197,7 +1213,7 @@ label[for="school-iut"],
   position: relative;
   display: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  block-size: max(26rem, calc(100cqw / 1.4));
+  block-size: calc(max(26rem, calc(100cqw / 1.4)) + 2px);
   align-content: start;
   overflow: auto;
 }
@@ -1250,8 +1266,68 @@ label[for="school-iut"],
   }
 }
 
+.notebook-leaf ul:not(.mobile-developer-skills) > li {
+  position: relative;
+}
+
+.notebook-leaf ul:not(.mobile-developer-skills) > li::marker {
+  color: transparent;
+}
+
+.notebook-leaf ul:not(.mobile-developer-skills) > li::before,
+.notebook-leaf h4::after {
+  content: "";
+  width: 0.95em;
+  height: 0.95em;
+  background: url("assets/images/scrapbook/notebook-stars.png")
+    var(--notebook-star-position) / 1875% 1406.25% no-repeat;
+  mix-blend-mode: multiply;
+}
+
+.notebook-leaf ul:not(.mobile-developer-skills) > li::before {
+  --notebook-star-position: 27.9% 59.21%;
+  position: absolute;
+  inset-block-start: 0.2em;
+  inset-inline-start: -1.38em;
+}
+
+.notebook-leaf h4::after {
+  --notebook-star-position: 27.73% 15.19%;
+  display: inline-block;
+  margin-inline-start: 0.3em;
+  vertical-align: -0.06em;
+}
+
+.notebook-leaf ul:not(.mobile-developer-skills) > li:nth-child(4n + 1)::before {
+  --notebook-star-position: 9.51% 59.21%;
+}
+
+.notebook-leaf ul:not(.mobile-developer-skills) > li:nth-child(4n + 2)::before {
+  --notebook-star-position: 37.15% 59.21%;
+}
+
+.notebook-leaf ul:not(.mobile-developer-skills) > li:nth-child(4n)::before {
+  --notebook-star-position: 18.66% 59.21%;
+}
+
+.notebook-leaf:nth-child(even) h4::after {
+  --notebook-star-position: 36.88% 15.19%;
+}
+
+.notebook-leaf h4:nth-of-type(even)::after {
+  --notebook-star-position: 18.49% 15.19%;
+}
+
+.notebook-leaf > p + h4::after {
+  --notebook-star-position: 9.33% 15.19%;
+}
+
+.notebook-leaf ul + h4 {
+  margin-block-start: 0.65rem;
+}
+
 .mobile-developer-spread {
-  block-size: max(30rem, calc(100cqw / 1.4));
+  block-size: calc(max(30rem, calc(100cqw / 1.4)) + 2px);
   font-family: Sniglet, Quicksand, sans-serif;
   font-size: clamp(0.80rem, 1.95cqw, 0.93rem);
   line-height: 1.32;
@@ -1263,11 +1339,11 @@ label[for="school-iut"],
 
 @container (width < 26rem) {
   .notebook-spread {
-    block-size: clamp(35rem, 140cqw, 37rem);
+    block-size: calc(clamp(35rem, 140cqw, 37rem) + 2px);
   }
 
   .mobile-developer-spread {
-    block-size: clamp(42rem, 170cqw, 45rem);
+    block-size: calc(clamp(42rem, 170cqw, 45rem) + 2px);
     grid-template-columns: minmax(0, 1fr);
     background: url("assets/images/scrapbook/notebook-graph-paper.png")
       9.75% 37% / 223.8% 157.4% no-repeat;
@@ -1342,7 +1418,7 @@ label[for="school-iut"],
 
 .mobile-developer-experience {
   margin: 0;
-  padding-inline-start: 1.15em;
+  padding-inline-start: 1.43em;
 }
 
 .mobile-developer-experience li {
@@ -1359,6 +1435,7 @@ label[for="school-iut"],
   break-after: avoid;
 }
 
+.mobile-developer-note + .mobile-developer-section-heading,
 .mobile-developer-spread p + .mobile-developer-section-heading {
   margin-block-start: 0.65rem;
 }
@@ -1370,8 +1447,8 @@ label[for="school-iut"],
   align-items: center;
   width: min(94%, 17rem);
   min-width: 0;
-  aspect-ratio: 1.45;
-  margin: 0.75rem auto 0;
+  aspect-ratio: 1.62;
+  margin: 0 auto;
   padding: 0.9rem 12% 0.65rem;
   rotate: -2deg;
 }
@@ -1380,7 +1457,7 @@ label[for="school-iut"],
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -12% -10% -10%;
+  inset: -15% -10% -7%;
   background: url("assets/images/scrapbook/technology-note.png?v=corner-tape") center / 100% 100% no-repeat;
   clip-path: polygon(
     11.8% 31.4%, 16.6% 25.6%, 16.6% 19.8%, 20.9% 19.8%, 26.5% 12.8%,
