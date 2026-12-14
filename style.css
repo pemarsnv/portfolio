@@ -1101,6 +1101,21 @@ label[for="school-iut"],
   font-family: Sniglet, Quicksand, sans-serif;
 }
 
+.project-github-note {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 56ch;
+  margin: 0.35rem 0 0;
+  padding-inline: 0.65rem;
+  font: 0.9rem/1.45 Sniglet, Quicksand, sans-serif;
+  text-align: center;
+}
+
+.project-github-note a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
 .project-page h2 {
   font-family: "Nerko One", Sniglet, sans-serif;
   font-weight: 400;
@@ -1326,14 +1341,14 @@ label[for="school-iut"],
   margin-block-start: 0.65rem;
 }
 
-.mobile-developer-spread {
+.work-experience-spread {
   block-size: calc(max(30rem, calc(100cqw / 1.4)) + 2px);
   font-family: Sniglet, Quicksand, sans-serif;
   font-size: clamp(0.80rem, 1.95cqw, 0.93rem);
   line-height: 1.32;
 }
 
-.mobile-developer-spread .notebook-leaf {
+.work-experience-spread .notebook-leaf {
   padding: clamp(0.7rem, 3cqw, 1.3rem);
 }
 
@@ -1342,7 +1357,7 @@ label[for="school-iut"],
     block-size: calc(clamp(35rem, 140cqw, 37rem) + 2px);
   }
 
-  .mobile-developer-spread {
+  .work-experience-spread {
     block-size: calc(clamp(42rem, 170cqw, 45rem) + 2px);
     grid-template-columns: minmax(0, 1fr);
     background: url("assets/images/scrapbook/notebook-graph-paper.png")
@@ -1350,37 +1365,40 @@ label[for="school-iut"],
     border-radius: 0.7rem;
   }
 
-  .mobile-developer-spread .notebook-leaf + .notebook-leaf {
+  .work-experience-spread .notebook-leaf + .notebook-leaf {
     padding-block-start: 0;
   }
 }
 
-.mobile-developer-spread h2 {
+.work-experience-spread h2 {
   font-size: clamp(1.1rem, 3.65cqw, 1.62rem);
   line-height: 1.15;
   margin: 0;
 }
 
-.mobile-developer-spread h3 {
+.work-experience-spread h3 {
   margin: 0;
   font-size: clamp(0.89rem, 2.78cqw, 1.10rem);
   line-height: 1.25;
 }
 
-.mobile-developer-spread p {
+.work-experience-spread p {
   font-size: inherit;
 }
 
-.mobile-developer-company {
+.work-experience-company {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(1.75rem, 17%, 4rem);
   align-items: center;
   gap: clamp(0.25rem, 0.8vw, 0.55rem);
   margin-block-end: 0.65rem;
   break-inside: avoid;
 }
 
-.mobile-developer-company h2 {
+.work-experience-company:has(> img) {
+  grid-template-columns: minmax(0, 1fr) clamp(1.75rem, 17%, 4rem);
+}
+
+.work-experience-company:has(> img) h2 {
   mix-blend-mode: multiply;
   position: relative;
   isolation: isolate;
@@ -1388,7 +1406,7 @@ label[for="school-iut"],
   max-width: 100%;
 }
 
-.mobile-developer-company h2::before {
+.work-experience-company:has(> img) h2::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -1398,7 +1416,7 @@ label[for="school-iut"],
   opacity: 0.7;
 }
 
-.mobile-developer-company > div {
+.work-experience-company > div {
   display: grid;
   gap: 0.3rem;
 }
@@ -1411,32 +1429,32 @@ label[for="school-iut"],
   filter: drop-shadow(0 1px 1px rgb(53 40 24 / 25%));
 }
 
-.mobile-developer-company .mobile-developer-period {
+.work-experience-company .work-experience-period {
   font-size: 0.80rem;
   line-height: 1.35;
 }
 
-.mobile-developer-experience {
+.work-experience-points {
   margin: 0;
   padding-inline-start: 1.43em;
 }
 
-.mobile-developer-experience li {
+.work-experience-points li {
   break-inside: avoid;
 }
 
-.mobile-developer-experience li + li {
+.work-experience-points li + li {
   margin-block-start: 0.3rem;
 }
 
-.mobile-developer-section-heading {
+.work-experience-section-heading {
   margin: 0 0 0.4rem;
   font: 400 clamp(0.97rem, 3.1cqw, 1.24rem)/1.15 "Nerko One", Sniglet, sans-serif;
   break-after: avoid;
 }
 
-.mobile-developer-note + .mobile-developer-section-heading,
-.mobile-developer-spread p + .mobile-developer-section-heading {
+.mobile-developer-note + .work-experience-section-heading,
+.work-experience-spread p + .work-experience-section-heading {
   margin-block-start: 0.65rem;
 }
 
